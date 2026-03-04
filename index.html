@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Euler Method Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+        }
+
+        .container {
+            width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4e73df;
+            color: white;
+            border: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Euler's Method Calculator</h2>
+
+<form method="POST">
+
+    <label>Function f(x,y)</label>
+    <input type="text" name="function" placeholder="Example: x + y" required>
+
+    <label>Exact Solution y(x)</label>
+    <input type="text" name="exact" placeholder="Example: math.exp(x) - x - 1" required>
+
+    <label>Initial x0</label>
+    <input type="number" step="any" name="x0" required>
+
+    <label>Initial y0</label>
+    <input type="number" step="any" name="y0" required>
+
+    <label>Step size (h)</label>
+    <input type="number" step="any" name="h" required>
+
+    <label>Number of steps (n)</label>
+    <input type="number" name="n" required>
+
+    <button type="submit">Calculate</button>
+
+</form>
+
+{% if table %}
+<table>
+    <tr>
+        <th>Step</th>
+        <th>x</th>
+        <th>y</th>
+    </tr>
+    {% for row in table %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% if result %}
+<div class="result">
+    Final Answer: {{ result }}
+</div>
+{% endif %}
+
+{% if error %}
+<div class="result">
+    Error: {{ error }}
+</div>
+{% endif %}
+
+{% if graph %}
+<div style="text-align:center; margin-top:20px;">
+    <img src="{{ graph }}" width="100%">
+</div>
+{% endif %}
+
+</div>
+</body>
+</html>
